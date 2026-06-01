@@ -1,0 +1,8 @@
+flowchart TD
+  A[YAML questionnaire files] --> B[JSON Schema validation]
+  B --> C[Configuration compiler]
+  C --> D[Intermediate representation]
+  D --> E[Static analyzer]
+  E --> F[Evaluation engine]
+  F --> G[Evaluation result]
+  G --> H[Terminal renderer]

@@ -1,0 +1,26 @@
+﻿personal_information:
+  name: Sam
+  date_of_birth: "1990-01-01"
+  has_alias: true
+  alias: Sammy
+  gender: female
+  ethnicities:
+    selected:
+      - asian
+      - _
+    other_text: Pacific Islander
+  children:
+    - name: Alex
+      date_of_birth: "2015-04-20"
+      school: Lincoln Elementary
+    - name: Jordan
+      date_of_birth: "2018-09-11"
+      school: Washington School
+
+about_the_situation:
+  situation: dv
+  lives_in_us: true
+  state: wa
+  country: ca
+  urgent_support_resources: true
+

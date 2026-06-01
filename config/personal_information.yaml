@@ -1,0 +1,59 @@
+id: personal_information
+title: Personal Information
+questions:
+  - id: name
+    type: text
+    label: "What is the respondent's name?"
+    min_length: 1
+    max_length: 100
+
+  - id: date_of_birth
+    type: text
+    label: "What is {{ personal_information.name }}'s date of birth?"
+    max_length: 20
+
+  - id: has_alias
+    type: boolean
+    label: Do you have an alias?
+
+  - id: alias
+    type: text
+    label: "What is {{ personal_information.name }}'s alias?"
+    max_length: 200
+    visibility:
+      type: value_check
+      question: personal_information.has_alias
+      equals: true
+
+  - id: gender
+    type: radio
+    label: What is your gender?
+    options_source: genders
+
+  - id: ethnicities
+    type: checkbox
+    label: Select all that apply.
+    options_source: ethnicities
+    allow_other: true
+    allow_none_of_the_above: true
+
+  - id: children
+    type: repeating_group
+    label: List each child.
+    item_label: Child
+    min_items: 0
+    max_items: 10
+    questions:
+      - id: name
+        type: text
+        label: Child name
+        min_length: 1
+        max_length: 100
+      - id: date_of_birth
+        type: text
+        label: Child date of birth
+        max_length: 20
+      - id: school
+        type: text
+        label: Child school
+        max_length: 150

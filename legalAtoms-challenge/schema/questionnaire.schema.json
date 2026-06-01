@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legalatoms.local/questionnaire.schema.json",
+  "title": "Questionnaire Configuration",
+  "type": "object",
+  "required": ["id", "title", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "questionPath": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\[[0-9]+\\])?(\\.[a-z][a-z0-9_]*(\\[[0-9]+\\])?)*$"
+    },
+    "primitiveValue": {
+      "type": ["string", "number", "integer", "boolean", "null"]
+    },
+    "option": {
+      "type": "object",
+      "required": ["label", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/primitiveValue"
+        }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/valueCheckCondition"
+        },
+        {
+          "$ref": "#/$defs/andCondition"
+        },
+        {
+          "$ref": "#/$defs/orCondition"
+        },
+        {
+          "$ref": "#/$defs/notCondition"
+        }
+      ]
+    },
+    "valueCheckCondition": {
+      "type": "object",
+      "required": ["type", "question", "equals"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "value_check"
+        },
+        "question": {
+          "$ref": "#/$defs/questionPath"
+        },
+        "equals": {
+          "$ref": "#/$defs/primitiveValue"
+        }
+      }
+    },
+    "andCondition": {
+      "type": "object",
+      "required": ["type", "conditions"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "and"
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      }
+    },
+    "orCondition": {
+      "type": "object",
+      "required": ["type", "conditions"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "or"
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      }
+    },
+    "notCondition": {
+      "type": "object",
+      "required": ["type", "condition"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "not"
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    },
+    "question": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/textQuestion"
+        },
+        {
+          "$ref": "#/$defs/checkboxQuestion"
+        },
+        {
+          "$ref": "#/$defs/radioQuestion"
+        },
+        {
+          "$ref": "#/$defs/dropdownQuestion"
+        },
+        {
+          "$ref": "#/$defs/booleanQuestion"
+        },
+        {
+          "$ref": "#/$defs/repeatingGroupQuestion"
+        }
+      ]
+    },
+    "textQuestion": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "text"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "min_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "visibility": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    },
+    "checkboxQuestion": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": ["options"]
+        },
+        {
+          "required": ["options_source"]
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "checkbox"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "options_source": {
+          "enum": ["ethnicities"]
+        },
+        "allow_other": {
+          "type": "boolean"
+        },
+        "allow_none_of_the_above": {
+          "type": "boolean"
+        },
+        "visibility": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    },
+    "radioQuestion": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": ["options"]
+        },
+        {
+          "required": ["options_source"]
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "radio"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "options_source": {
+          "enum": ["genders"]
+        },
+        "visibility": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    },
+    "dropdownQuestion": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": ["options"]
+        },
+        {
+          "required": ["options_source"]
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "dropdown"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "options_source": {
+          "enum": ["us_states_sample", "countries_sample"]
+        },
+        "visibility": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    },
+    "booleanQuestion": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "boolean"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visibility": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    },
+    "repeatingGroupQuestion": {
+      "type": "object",
+      "required": ["id", "type", "label", "questions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "repeating_group"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "min_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        "visibility": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    }
+  }
+}

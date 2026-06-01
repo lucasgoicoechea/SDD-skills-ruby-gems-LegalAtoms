@@ -1,0 +1,25 @@
+﻿# frozen_string_literal: true
+
+require_relative "questionnaire_engine/errors"
+require_relative "questionnaire_engine/domain/option_definition"
+require_relative "questionnaire_engine/domain/question_definition"
+require_relative "questionnaire_engine/domain/questionnaire_definition"
+require_relative "questionnaire_engine/conditions/value_check_condition"
+require_relative "questionnaire_engine/conditions/and_condition"
+require_relative "questionnaire_engine/conditions/or_condition"
+require_relative "questionnaire_engine/conditions/not_condition"
+require_relative "questionnaire_engine/evaluation/evaluation_result"
+require_relative "questionnaire_engine/reference_extractor"
+require_relative "questionnaire_engine/response_store"
+require_relative "questionnaire_engine/visibility_evaluator"
+require_relative "questionnaire_engine/reference_resolver"
+require_relative "questionnaire_engine/questionnaire_loader"
+require_relative "questionnaire_engine/schema_validator"
+require_relative "questionnaire_engine/preset_registry"
+require_relative "questionnaire_engine/questionnaire_compiler"
+require_relative "questionnaire_engine/static_analyzer"
+require_relative "questionnaire_engine/questionnaire_evaluator"
+require_relative "questionnaire_engine/terminal_renderer"
+
+module QuestionnaireEngine
+end

@@ -1,0 +1,7 @@
+flowchart LR
+  A[Validated YAML hashes] --> B[QuestionnaireCompiler]
+  B --> C[QuestionnaireDefinition]
+  C --> D[QuestionDefinition]
+  D --> E[OptionDefinition]
+  D --> F[Condition objects]
+  F --> G[Dependency extraction]

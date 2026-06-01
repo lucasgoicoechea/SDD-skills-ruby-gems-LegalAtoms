@@ -1,0 +1,53 @@
+id: about_the_situation
+title: About The Situation
+questions:
+  - id: situation
+    type: radio
+    label: "Which situation best applies to {{ personal_information.name }}?"
+    options:
+      - label: Domestic Violence
+        value: dv
+      - label: Sexual Assault
+        value: sa
+
+  - id: lives_in_us
+    type: boolean
+    label: Do you live in the US?
+
+  - id: state
+    type: dropdown
+    label: What state do you live in?
+    options_source: us_states_sample
+    visibility:
+      type: and
+      conditions:
+        - type: value_check
+          question: about_the_situation.lives_in_us
+          equals: true
+        - type: value_check
+          question: about_the_situation.situation
+          equals: dv
+
+  - id: country
+    type: dropdown
+    label: What country do you live in?
+    options_source: countries_sample
+    visibility:
+      type: value_check
+      question: about_the_situation.lives_in_us
+      equals: false
+
+  - id: urgent_support_resources
+    type: boolean
+    label: Would you like to review urgent support resources?
+    visibility:
+      type: or
+      conditions:
+        - type: value_check
+          question: about_the_situation.situation
+          equals: dv
+        - type: not
+          condition:
+            type: value_check
+            question: about_the_situation.lives_in_us
+            equals: false

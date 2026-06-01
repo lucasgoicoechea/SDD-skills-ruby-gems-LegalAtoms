@@ -1,0 +1,13 @@
+flowchart TD
+  A[Compiled questionnaire definitions] --> B[ResponseStore]
+  A --> C[VisibilityEvaluator]
+  B --> C
+  C --> D[Visibility map]
+  D --> E[ReferenceResolver]
+  B --> E
+  E --> F[Evaluated questions]
+  B --> G[Flattened answers]
+  D --> H[Active and inactive answer partition]
+  G --> H
+  F --> Result[EvaluationResult]
+  H --> Result

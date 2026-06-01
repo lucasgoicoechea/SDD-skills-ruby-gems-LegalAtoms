@@ -1,0 +1,13 @@
+flowchart TD
+  A[Compiled questionnaire definitions] --> B[Build question path index]
+  A --> C[Extract label references]
+  A --> D[Extract visibility dependencies]
+  B --> E[Unknown path checks]
+  C --> E
+  D --> E
+  E --> F[Type compatibility checks]
+  F --> G[Dependency graph]
+  G --> H[Cycle detection]
+  H --> Result{Errors found?}
+  Result -- Yes --> J[Return static analysis errors]
+  Result -- No --> K[Allow evaluation phase]
